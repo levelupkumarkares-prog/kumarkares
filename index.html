@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kumar Kares Foundation — Coming Soon</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #fdf8f2;
+        --warm-white: #fffcf7;
+        --amber: #e8924a;
+        --amber-light: #f0a96a;
+        --amber-pale: #fce8d4;
+        --teal: #3a7d7e;
+        --teal-deep: #2a5e5f;
+        --teal-light: #e6f2f2;
+        --charcoal: #2c2c2c;
+        --muted: #7a7060;
+        --gold: #c9853e;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        background: var(--cream);
+        color: var(--charcoal);
+        font-family: "DM Sans", sans-serif;
+        overflow-x: hidden;
+      }
+
+      .bg-canvas {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.15;
+        animation: drift 20s ease-in-out infinite alternate;
+      }
+      .blob-1 {
+        width: 650px;
+        height: 650px;
+        background: var(--amber);
+        top: -200px;
+        left: -120px;
+        animation-duration: 22s;
+      }
+      .blob-2 {
+        width: 550px;
+        height: 550px;
+        background: var(--teal);
+        bottom: -120px;
+        right: -100px;
+        animation-duration: 28s;
+        animation-delay: -9s;
+      }
+      .blob-3 {
+        width: 380px;
+        height: 380px;
+        background: var(--amber-light);
+        top: 35%;
+        left: 52%;
+        animation-duration: 24s;
+        animation-delay: -5s;
+      }
+      @keyframes drift {
+        from {
+          transform: translate(0, 0) scale(1);
+        }
+        to {
+          transform: translate(45px, 35px) scale(1.07);
+        }
+      }
+
+      .grain {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.03;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 200px 200px;
+      }
+
+      .page {
+        position: relative;
+        z-index: 2;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .image {
+        width: 100px;
+        height: 100px;
+      }
+      header {
+        padding: 0rem 3rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        animation: fadeDown 1s ease both;
+      }
+      .logo-mark {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--amber), var(--teal));
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-shadow: 0 4px 16px rgba(58, 125, 126, 0.2);
+      }
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.15;
+      }
+      .logo-text .name {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.35rem;
+        font-weight: 600;
+        color: var(--charcoal);
+        letter-spacing: 0.03em;
+      }
+      .logo-text .sub-name {
+        font-size: 0.68rem;
+        font-weight: 300;
+        color: var(--muted);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .launch-badge {
+        position: fixed;
+        top: 2rem;
+        right: 2.5rem;
+        z-index: 10;
+        background: var(--teal-deep);
+        color: white;
+        border-radius: 14px;
+        padding: 0.6rem 1.1rem;
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        box-shadow: 0 4px 16px rgba(42, 94, 95, 0.3);
+        animation: fadeDown 1s 0.1s ease both;
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 0rem 2rem 2rem;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--amber-pale);
+        border: 1px solid rgba(232, 146, 74, 0.3);
+        border-radius: 100px;
+        padding: 0.35rem 1.1rem;
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 2rem;
+        animation: fadeUp 1s 0.2s ease both;
+      }
+      .eyebrow .dot {
+        width: 6px;
+        height: 6px;
+        background: var(--amber);
+        border-radius: 50%;
+        animation: pulse 2s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.7);
+        }
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        font-weight: 300;
+        line-height: 1;
+        color: var(--charcoal);
+        max-width: 1000px;
+        animation: fadeUp 1s 0.35s ease both;
+      }
+      h1 em {
+        font-style: italic;
+        color: var(--teal);
+      }
+      h1 .amb {
+        color: var(--amber);
+      }
+
+      .hero-sub {
+        display: flex;
+        flex-direction: column;
+        margin-top: 1.8rem;
+        font-size: 1.05rem;
+        font-weight: 300;
+        color: var(--muted);
+        max-width: 940px;
+        line-height: 1.8;
+        animation: fadeUp 1s 0.5s ease both;
+      }
+
+      .ornament {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 2.5rem 0;
+        animation: fadeUp 1s 0.6s ease both;
+      }
+      .orn-line {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(to right, transparent, var(--amber));
+      }
+      .orn-line.r {
+        background: linear-gradient(to left, transparent, var(--amber));
+      }
+      .ornament span {
+        color: var(--amber);
+        font-size: 1rem;
+      }
+
+      .countdown {
+        display: flex;
+        gap: 1.5rem;
+        margin-bottom: 2.8rem;
+        animation: fadeUp 1s 0.7s ease both;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .cd-unit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+      }
+      .cd-box {
+        background: var(--warm-white);
+        border: 1px solid rgba(232, 146, 74, 0.2);
+        border-radius: 16px;
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow:
+          0 2px 20px rgba(58, 125, 126, 0.07),
+          inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+      .cd-num {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 2.5rem;
+        font-weight: 400;
+        color: var(--teal-deep);
+        line-height: 1;
+      }
+      .cd-lbl {
+        font-size: 0.6rem;
+        font-weight: 500;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .signup-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+        animation: fadeUp 1s 0.85s ease both;
+      }
+      .signup-form {
+        display: flex;
+        max-width: 440px;
+        width: 100%;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 28px rgba(58, 125, 126, 0.12);
+      }
+      .signup-form input {
+        flex: 1;
+        padding: 0.95rem 1.3rem;
+        border: 1.5px solid rgba(232, 146, 74, 0.25);
+        border-right: none;
+        border-radius: 14px 0 0 14px;
+        background: var(--warm-white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.9rem;
+        color: var(--charcoal);
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .signup-form input:focus {
+        border-color: var(--teal);
+      }
+      .signup-form input::placeholder {
+        color: #bbb;
+      }
+      .signup-form button {
+        padding: 0.95rem 1.4rem;
+        background: linear-gradient(135deg, var(--amber), var(--teal));
+        border: none;
+        border-radius: 0 14px 14px 0;
+        color: white;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        letter-spacing: 0.04em;
+        transition:
+          opacity 0.2s,
+          transform 0.15s;
+      }
+      .signup-form button:hover {
+        opacity: 0.88;
+        transform: scale(1.02);
+      }
+      .signup-note {
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+      .success-msg {
+        display: none;
+        font-size: 0.85rem;
+        color: var(--teal);
+        font-weight: 500;
+      }
+
+      .sections {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 2rem 4rem;
+      }
+
+      .mission-block {
+        background: linear-gradient(
+          135deg,
+          var(--teal-light),
+          rgba(252, 232, 212, 0.4)
+        );
+        border: 1px solid rgba(58, 125, 126, 0.12);
+        border-radius: 24px;
+        padding: 2.5rem 3rem;
+        max-width: 740px;
+        width: 100%;
+        text-align: center;
+        margin: 0 auto 2rem;
+        animation: fadeUp 1s 1s ease both;
+      }
+      .mission-block blockquote {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+        font-weight: 300;
+        font-style: italic;
+        color: var(--teal-deep);
+        line-height: 1.8;
+      }
+      .mission-block cite {
+        display: block;
+        margin-top: 1rem;
+        font-style: normal;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: var(--amber);
+      }
+
+      .serve-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 1rem;
+        max-width: 740px;
+        width: 100%;
+        margin: 0 auto 2rem;
+        animation: fadeUp 1s 1.1s ease both;
+      }
+      .serve-card {
+        background: var(--warm-white);
+        border: 1px solid rgba(232, 146, 74, 0.18);
+        border-radius: 18px;
+        padding: 1.5rem 1.3rem;
+      }
+      .serve-icon {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+      }
+      .serve-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: var(--teal-deep);
+        margin-bottom: 0.4rem;
+      }
+      .serve-desc {
+        font-size: 0.76rem;
+        font-weight: 300;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .partners {
+        max-width: 740px;
+        width: 100%;
+        margin: 0 auto 2rem;
+        animation: fadeUp 1s 1.2s ease both;
+      }
+      .section-label {
+        font-size: 0.67rem;
+        font-weight: 500;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+      .partners-row {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .partner-badge {
+        background: var(--warm-white);
+        border: 1px solid rgba(58, 125, 126, 0.18);
+        border-radius: 50px;
+        padding: 0.55rem 1.2rem;
+        font-size: 0.77rem;
+        font-weight: 500;
+        color: var(--teal-deep);
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .pillars-section {
+        max-width: 740px;
+        width: 100%;
+        margin: 0 auto 0;
+        animation: fadeUp 1s 1.3s ease both;
+      }
+      .pillars-row {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .pillar {
+        background: var(--amber-pale);
+        border: 1px solid rgba(232, 146, 74, 0.25);
+        border-radius: 12px;
+        padding: 0.6rem 1rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--gold);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .vision-ribbon {
+        background: var(--teal-deep);
+        color: white;
+        padding: 3rem;
+        margin: 3rem 0 0;
+        text-align: center;
+        animation: fadeUp 1s 1.4s ease both;
+      }
+      .vision-ribbon blockquote {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+        font-weight: 300;
+        font-style: italic;
+        line-height: 1.75;
+        max-width: 700px;
+        margin: 0 auto;
+        opacity: 0.92;
+      }
+      .vision-ribbon cite {
+        display: block;
+        margin-top: 1rem;
+        font-style: normal;
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0.55;
+      }
+
+      footer {
+        padding: 1.8rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.06);
+        animation: fadeDown 1s 0.4s ease both;
+      }
+      .footer-copy {
+        font-size: 0.73rem;
+        color: var(--muted);
+      }
+      .social-links {
+        display: flex;
+        gap: 0.7rem;
+      }
+      .social-link {
+        width: 36px;
+        height: 36px;
+        background: var(--warm-white);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        color: var(--muted);
+        transition: all 0.2s;
+      }
+      .social-link:hover {
+        background: var(--amber-pale);
+        color: var(--amber);
+        border-color: rgba(232, 146, 74, 0.3);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 640px) {
+        header {
+          padding: 1.5rem;
+        }
+        footer {
+          padding: 1.5rem;
+          justify-content: center;
+          text-align: center;
+        }
+        .launch-badge {
+          top: auto;
+          bottom: 1.5rem;
+          right: 50%;
+          transform: translateX(50%);
+        }
+        .cd-box {
+          width: 66px;
+          height: 66px;
+        }
+        .cd-num {
+          font-size: 2rem;
+        }
+        .mission-block,
+        .vision-ribbon {
+          padding: 1.8rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-canvas">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="grain"></div>
+    <div class="launch-badge">🚀 Launching August 2025</div>
+
+    <div class="page">
+      <header>
+        <div class="">
+          <img class="image" src="/loh.png" alt="" />
+        </div>
+      </header>
+
+      <div class="hero">
+        <div class="eyebrow">
+          <span class="dot"></span>Official Launch — August 2025
+        </div>
+
+        <h1>
+          Where <em>kindness</em><br />
+          becomes <span class="amb">lasting change</span>
+        </h1>
+
+        <p class="hero-sub">
+          "I am committed to providing compassionate, tangible support to
+          children and families facing medical and developmental challenges -
+          through advocacy, inclusive community initiatives, strategic
+          partnerships and youth engagement. I hold close the belief that every
+          child and family matters to me and I strive toward a vision of a world
+          where those navigating autism and complex medical journeys are
+          embraced by informed, inclusive and compassionate communities - where
+          kindness drives meaningful change and every child's unique potential
+          is truly celebrated."
+          <em>Raj Kumar - Founder</em>
+        </p>
+
+        <div class="ornament">
+          <div class="orn-line"></div>
+          <span>✦</span>
+          <div class="orn-line r"></div>
+        </div>
+
+        <div class="countdown">
+          <div class="cd-unit">
+            <div class="cd-box"><span class="cd-num" id="cd-days">—</span></div>
+            <span class="cd-lbl">Days</span>
+          </div>
+          <div class="cd-unit">
+            <div class="cd-box">
+              <span class="cd-num" id="cd-hours">—</span>
+            </div>
+            <span class="cd-lbl">Hours</span>
+          </div>
+          <div class="cd-unit">
+            <div class="cd-box"><span class="cd-num" id="cd-mins">—</span></div>
+            <span class="cd-lbl">Minutes</span>
+          </div>
+          <div class="cd-unit">
+            <div class="cd-box"><span class="cd-num" id="cd-secs">—</span></div>
+            <span class="cd-lbl">Seconds</span>
+          </div>
+        </div>
+
+        <div class="signup-wrap">
+          <div class="signup-form">
+            <input
+              type="email"
+              id="email-input"
+              placeholder="Your email address"
+            />
+            <button onclick="handleSignup()">Notify Me</button>
+          </div>
+          <p class="signup-note">
+            Join our community. Be the first to know when we launch. No spam,
+            ever.
+          </p>
+          <p class="success-msg" id="success-msg">
+            ✓ Thank you! We'll reach out when we launch.
+          </p>
+        </div>
+      </div>
+
+      <div class="sections">
+        <div class="mission-block">
+          <blockquote>
+            "To increase awareness and understanding of autism while providing
+            compassionate, tangible support to children and families facing
+            medical and developmental challenges — through advocacy, inclusive
+            community initiatives, strategic partnerships, and youth
+            engagement."
+          </blockquote>
+          <cite>— Mission of Kumar Kares Foundation</cite>
+        </div>
+
+        <div class="serve-grid">
+          <div class="serve-card">
+            <div class="serve-icon">👨‍👩‍👧‍👦</div>
+            <div class="serve-title">Families</div>
+            <div class="serve-desc">
+              Direct, compassionate support for families navigating autism and
+              complex childhood medical journeys — so no family walks alone.
+            </div>
+          </div>
+          <div class="serve-card">
+            <div class="serve-icon">🎓</div>
+            <div class="serve-title">Youth & Educators</div>
+            <div class="serve-desc">
+              Empowering the next generation with empathy, leadership, and a
+              culture of inclusion — building long-term cultural change.
+            </div>
+          </div>
+          <div class="serve-card">
+            <div class="serve-icon">🏥</div>
+            <div class="serve-title">Healthcare Partners</div>
+            <div class="serve-desc">
+              Collaborating with hospitals and support organizations to expand
+              access to resources, opportunities, and hope.
+            </div>
+          </div>
+          <div class="serve-card">
+            <div class="serve-icon">🌍</div>
+            <div class="serve-title">Community</div>
+            <div class="serve-desc">
+              Building informed, inclusive communities where every family is
+              embraced, valued, and understood.
+            </div>
+          </div>
+        </div>
+
+        <div class="partners">
+          <p class="section-label">Community Partners &amp; Focus Areas</p>
+          <div class="partners-row">
+            <div class="partner-badge">🏠 Ronald McDonald House</div>
+            <div class="partner-badge">🏥 BC Children's Hospital</div>
+            <div class="partner-badge">🧩 Autism Awareness</div>
+            <div class="partner-badge">🎵 Music &amp; Creative Expression</div>
+            <div class="partner-badge">🤝 Volunteer Engagement</div>
+          </div>
+        </div>
+
+        <div class="pillars-section">
+          <p class="section-label" style="margin-top: 1.5rem">
+            Our Pillars of Impact
+          </p>
+          <div class="pillars-row">
+            <div class="pillar">🗣️ Advocacy</div>
+            <div class="pillar">🌱 Community Inclusion</div>
+            <div class="pillar">💛 Family Support</div>
+            <div class="pillar">🤲 Youth Empathy</div>
+            <div class="pillar">📣 Educational Outreach</div>
+            <div class="pillar">🎉 Signature Events</div>
+            <div class="pillar">🏆 Strategic Partnerships</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vision-ribbon">
+        <blockquote>
+          "We envision a world where children and families navigating autism and
+          complex medical journeys are embraced by informed, inclusive, and
+          compassionate communities — where kindness drives meaningful change
+          and every child's unique potential is celebrated."
+        </blockquote>
+        <cite>— Our Vision</cite>
+      </div>
+
+      <footer>
+        <p class="footer-copy">
+          © 2025 Kumar Kares Foundation. All rights reserved.
+        </p>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+              />
+            </svg>
+          </a>
+          <a href="#" class="social-link" title="Instagram">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="#" class="social-link" title="LinkedIn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.5A5.97 5.97 0 0 1 16 8zM2 9h4v12H2z"
+              />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      function tick() {
+        const targetDate = new Date("2026-08-01").getTime();
+        const now = new Date().getTime();
+        const diff = targetDate - now;
+
+        const pad = (n) => String(Math.floor(n)).padStart(2, "0");
+
+        const days = diff / (1000 * 60 * 60 * 24);
+        const hours = (diff / (1000 * 60 * 60)) % 24;
+        const mins = (diff / (1000 * 60)) % 60;
+        const secs = (diff / 1000) % 60;
+
+        document.getElementById("cd-days").textContent = pad(days);
+        document.getElementById("cd-hours").textContent = pad(hours);
+        document.getElementById("cd-mins").textContent = pad(mins);
+        document.getElementById("cd-secs").textContent = pad(secs);
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    </script>
+</html>
