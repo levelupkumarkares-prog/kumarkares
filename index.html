@@ -102,10 +102,10 @@
         display: flex;
         flex-direction: column;
       }
-      .image {
-        width: 100px;
-        height: 100px;
-      }
+     .image {
+        width: 200px;
+         height: 200px;
+           }
       header {
         padding: 0rem 3rem;
         display: flex;
@@ -746,7 +746,7 @@
           <p class="section-label">Community Partners &amp; Focus Areas</p>
           <div class="partners-row">
             <div class="partner-badge">🏠 Ronald McDonald House</div>
-            <div class="partner-badge">🏥 BC Children's Hospital</div>
+            <div class="partner-badge">🏥 Children’s Hospital</div>
             <div class="partner-badge">🧩 Autism Awareness</div>
             <div class="partner-badge">🎵 Music &amp; Creative Expression</div>
             <div class="partner-badge">🤝 Volunteer Engagement</div>
@@ -817,26 +817,59 @@
       </footer>
     </div>
 
+   
     <script>
-      function tick() {
-        const targetDate = new Date("2026-08-01").getTime();
+      // Countdown timer
+      const launchDate = new Date("August 1, 2025 00:00:00").getTime();
+      const daysEl = document.getElementById("cd-days");
+      const hoursEl = document.getElementById("cd-hours");
+      const minsEl = document.getElementById("cd-mins");
+      const secsEl = document.getElementById("cd-secs");
+
+      function updateCountdown() {
         const now = new Date().getTime();
-        const diff = targetDate - now;
+        const distance = launchDate - now;
 
-        const pad = (n) => String(Math.floor(n)).padStart(2, "0");
+        if (distance < 0) {
+          daysEl.textContent = "0";
+          hoursEl.textContent = "0";
+          minsEl.textContent = "0";
+          secsEl.textContent = "0";
+          clearInterval(timerInterval);
+          return;
+        }
 
-        const days = diff / (1000 * 60 * 60 * 24);
-        const hours = (diff / (1000 * 60 * 60)) % 24;
-        const mins = (diff / (1000 * 60)) % 60;
-        const secs = (diff / 1000) % 60;
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor(
+          (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-        document.getElementById("cd-days").textContent = pad(days);
-        document.getElementById("cd-hours").textContent = pad(hours);
-        document.getElementById("cd-mins").textContent = pad(mins);
-        document.getElementById("cd-secs").textContent = pad(secs);
+        daysEl.textContent = days;
+        hoursEl.textContent = hours;
+        minsEl.textContent = minutes;
+        secsEl.textContent = seconds;
       }
 
-      tick();
-      setInterval(tick, 1000);
+      const timerInterval = setInterval(updateCountdown, 1000);
+      updateCountdown();
+
+      // Signup form handler
+      function handleSignup() {
+        const emailInput = document.getElementById("email-input");
+        const successMsg = document.getElementById("success-msg");
+
+        if (emailInput.value.trim() === "") {
+          alert("Please enter your email address.");
+          return;
+        }
+
+        // Simulate API call
+        setTimeout(() => {
+          successMsg.style.display = "block";
+          emailInput.value = "";
+        }, 500);
+      }
     </script>
 </html>
